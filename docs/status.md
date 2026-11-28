@@ -17,6 +17,7 @@ Lista priorizada (spec, bug, técnico, melhoria). Uma linha por item com ID e li
 
 ## Concluído recentemente
 
+- **Vídeos e GIFs dos exercícios** — as URLs apontavam para forks nunca criados (404); agora usam os repositórios originais no mesmo commit fixo; seed e Supabase atualizados (bug registrado na spec) → `specs/009-catalogo-exercicios.md`
 - **Modo simples (um botão para treinar)** — padrão do app: anamnese com 3 perguntas + dor/lesão opcional e "Montar meu treino" (salva e já gera o plano); Início com um botão ("Treinar agora"); treino só com foto, nome, prescrição em uma linha, demonstração e "Trocar exercício"; "Séries em todos os exercícios" numa escolha só; "Trocar treino" com a IA; um único "Finalizar treino" que grava "treino feito" sem séries (Agenda: "Treino concluído"). Check-in, carga, esforço, postura, evolução e editor ficam no **Modo avançado** (Perfil, desligado). Migration testada em Postgres local e aplicada no Supabase (testada lá num bloco desfeito) → `specs/016-modo-simples.md`
 - **Treino e edição simplificados** — card do treino com a prescrição em uma linha, no máximo um aviso e o resto em "Mais opções"; série marcada em um toque com o valor sugerido (série anterior ou prescrição fixa; a 1ª série de uma faixa continua digitada); esforço escolhido vira um botão; editor com exercícios recolhidos ("Editar"), categoria/observação em "Mais opções", abre nos erros e remover com desfazer; sem mudar regra, API ou banco → `specs/015-treino-simplificado.md`
 - **5.7 Análise por padrão de movimento** — agachar, dobrar o quadril (terra romeno, stiff) e puxar (remadas); regras comparando com a 1ª repetição, validadas com o vídeo do usuário (12/12 e 14 puxadas com os avisos certos); referências da literatura só como "Para conferir"; métricas por padrão na API e no banco (migration testada num bloco desfeito e aplicada); Fase 5 concluída → `specs/014-correcao-postura.md`
@@ -94,7 +95,7 @@ Espelho dos IDs na spec; detalhes e prioridade lá (ver `.agents/rules/pending-i
 - **CAT-005** — traduzir nomes dos 951 exercícios só com GIF → `specs/009-catalogo-exercicios.md`
 - **CAT-006** — traduzir instruções para pt-BR → `specs/009-catalogo-exercicios.md`
 - **CAT-007** — revisar 65 candidatos a duplicata → `specs/009-catalogo-exercicios.md`
-- **CAT-002** — forks de Workout Free Videos e Exercise Library → `specs/009-catalogo-exercicios.md`
+- **CAT-002** — forks de Workout Free Videos e Exercise Library (opcional: cópia de segurança; o app já usa os originais) → `specs/009-catalogo-exercicios.md`
 
 ---
 
