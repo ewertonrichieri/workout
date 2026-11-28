@@ -8,17 +8,16 @@
 
 Lista priorizada (spec, bug, técnico, melhoria). Uma linha por item com ID e link.
 
-1. **SIM-001** — aplicar a migration da sessão sem séries no Supabase (antes de usar o "Finalizar treino" do modo simples) (usuário) → `specs/016-modo-simples.md`
-2. **Fase 5B** — previsão de evolução (V3; spec a criar e aprovar) → `planning/001-planejamento-inicial.md`
-3. **AUTH-002** — testar o cadastro por e-mail (último item da V1) (usuário) → `specs/007-autenticacao.md`
-4. **CAT-002** — forks (usuário) → `specs/009-catalogo-exercicios.md`
-5. **TRN-001** — gravar o plano atual (3×10, sem descanso) quando a conta do usuário existir → `specs/010-treino.md`
+1. **Fase 5B** — previsão de evolução (V3; spec a criar e aprovar) → `planning/001-planejamento-inicial.md`
+2. **AUTH-002** — testar o cadastro por e-mail (último item da V1) (usuário) → `specs/007-autenticacao.md`
+3. **CAT-002** — forks (usuário) → `specs/009-catalogo-exercicios.md`
+4. **TRN-001** — gravar o plano atual (3×10, sem descanso) quando a conta do usuário existir → `specs/010-treino.md`
 
 ---
 
 ## Concluído recentemente
 
-- **Modo simples (um botão para treinar)** — padrão do app: anamnese com 3 perguntas + dor/lesão opcional e "Montar meu treino" (salva e já gera o plano); Início com um botão ("Treinar agora"); treino só com foto, nome, prescrição em uma linha, demonstração e "Trocar exercício"; "Séries em todos os exercícios" numa escolha só; "Trocar treino" com a IA; um único "Finalizar treino" que grava "treino feito" sem séries (Agenda: "Treino concluído"). Check-in, carga, esforço, postura, evolução e editor ficam no **Modo avançado** (Perfil, desligado). Migration testada em Postgres local; aplicar no Supabase: SIM-001 → `specs/016-modo-simples.md`
+- **Modo simples (um botão para treinar)** — padrão do app: anamnese com 3 perguntas + dor/lesão opcional e "Montar meu treino" (salva e já gera o plano); Início com um botão ("Treinar agora"); treino só com foto, nome, prescrição em uma linha, demonstração e "Trocar exercício"; "Séries em todos os exercícios" numa escolha só; "Trocar treino" com a IA; um único "Finalizar treino" que grava "treino feito" sem séries (Agenda: "Treino concluído"). Check-in, carga, esforço, postura, evolução e editor ficam no **Modo avançado** (Perfil, desligado). Migration testada em Postgres local e aplicada no Supabase (testada lá num bloco desfeito) → `specs/016-modo-simples.md`
 - **Treino e edição simplificados** — card do treino com a prescrição em uma linha, no máximo um aviso e o resto em "Mais opções"; série marcada em um toque com o valor sugerido (série anterior ou prescrição fixa; a 1ª série de uma faixa continua digitada); esforço escolhido vira um botão; editor com exercícios recolhidos ("Editar"), categoria/observação em "Mais opções", abre nos erros e remover com desfazer; sem mudar regra, API ou banco → `specs/015-treino-simplificado.md`
 - **5.7 Análise por padrão de movimento** — agachar, dobrar o quadril (terra romeno, stiff) e puxar (remadas); regras comparando com a 1ª repetição, validadas com o vídeo do usuário (12/12 e 14 puxadas com os avisos certos); referências da literatura só como "Para conferir"; métricas por padrão na API e no banco (migration testada num bloco desfeito e aplicada); Fase 5 concluída → `specs/014-correcao-postura.md`
 - **5.5 Histórico de técnica** — completa com as regras novas da 5.7 (POS-002 fechada) → `specs/014-correcao-postura.md`
@@ -88,7 +87,6 @@ Lista priorizada (spec, bug, técnico, melhoria). Uma linha por item com ID e li
 
 Espelho dos IDs na spec; detalhes e prioridade lá (ver `.agents/rules/pending-items.md`).
 
-- **SIM-001** — aplicar a migration `20261204000000_session_without_sets.sql` no Supabase → `specs/016-modo-simples.md`
 - **TRN-001** — gravar o plano atual (3×10, sem descanso) na conta do usuário → `specs/010-treino.md`
 - **AUTH-002** — teste manual do cadastro por e-mail (login já testado) → `specs/007-autenticacao.md`
 - **CAT-001** — vídeos do Free Exercise DB em R2 próprio (fase futura, etapa 6.5) → `specs/009-catalogo-exercicios.md`
@@ -133,4 +131,4 @@ Espelho dos IDs na spec; detalhes e prioridade lá (ver `.agents/rules/pending-i
 - Ambiente: Windows 11, PowerShell, Node 20.19 e npm 8.18 (antigo). O npm 8 falha ao instalar pacotes (`edgesOut`); usar `npx -y npm@10 install ...` até atualizar o Node/npm.
 - Segredos: `.env` local (ignorado pelo Git). Em sessões na nuvem, as variáveis ficam nas configurações do ambiente de nuvem do Claude Code, nunca no repositório. Nomes das variáveis em `.env.example` (etapa 0.5).
 - Vitest fixado na v4 porque a v5 exige Node 22+.
-- Nuvem do Claude Code: o host `tkhderkfpudcscvgnnfs.supabase.co` está liberado no ambiente `workout`; para rodar o app aqui, usar `NODE_USE_ENV_PROXY=1`.
+- Nuvem do Claude Code: o host `tkhderkfpudcscvgnnfs.supabase.co` está liberado no ambiente `workout`; para rodar o app aqui, usar `NODE_USE_ENV_PROXY=1`. O token do Supabase (`SUPABASE_ACCESS_TOKEN`, API de gestão `api.supabase.com`) também fica nesse ambiente: sessões em outro ambiente precisam mudar para o `workout` para aplicar migrations.

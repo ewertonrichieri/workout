@@ -71,13 +71,11 @@ esforço ou check-in. Tudo o que existe hoje continua disponível no **Modo avan
 - [x] Início com um botão, com testes
 - [x] Treino simples: cards, séries para todos, trocar treino/exercício e um único "Finalizar", com testes
 - [x] Sessão sem séries aceita no servidor e no banco (migration testada em Postgres local), Agenda "Treino concluído", com testes
-- [ ] Migration aplicada no Supabase (SIM-001)
+- [x] Migration aplicada no Supabase e testada lá num bloco desfeito (sessão vazia aceita, série fora do treino recusada, nenhum dado deixado)
 - [x] Suite, lint e build passando
 
 ## Pendências
 
-| ID | Descrição | Onde | Prioridade |
-|---|---|---|---|
-| SIM-001 | Aplicar a migration `20261204000000_session_without_sets.sql` no Supabase (esta sessão não tem `SUPABASE_DB_URL`). Sem ela, "Finalizar treino" no modo simples responde erro | `supabase/migrations/` | Alta (antes de usar o modo simples) |
+Nenhuma. (SIM-001 — aplicar a migration no Supabase — fechada em 2026-11-28.)
 
 ## Fim da spec
