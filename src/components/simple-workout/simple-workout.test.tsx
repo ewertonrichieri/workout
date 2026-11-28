@@ -35,8 +35,17 @@ describe("SimpleWorkoutView (spec 016)", () => {
     expect(within(card).getByRole("link", { name: "Exercício falso 1" })).toHaveAttribute("href", "/exercises/fake-exercise-1");
     expect(within(card).getByText("3 séries · 10 repetições · Descanso: 1 min 30 s")).toBeInTheDocument();
     expect(within(card).getByText("Cadência lenta")).toBeInTheDocument();
-    expect(within(card).getByText("Ver demonstração")).toBeInTheDocument();
+    expect(within(card).queryByText("Ver demonstração")).not.toBeInTheDocument();
     expect(within(card).getByRole("button", { name: "Trocar exercício" })).toBeInTheDocument();
+  });
+
+  it("plays the video from the small square of the card", () => {
+    const video = { mediaType: "video" as const, url: "https://cdn.example.test/a.mp4", thumbnailUrl: null, source: "workout-free-videos", license: "CC0-1.0" };
+    const withVideo = buildWorkoutExercise(5);
+    withVideo.exercise = { ...withVideo.exercise, coverMedia: video, media: [video] };
+    render(<SimpleWorkoutView overview={buildPlanOverview([buildWorkout("A", 1, [withVideo])])} />);
+    fireEvent.click(screen.getByRole("button", { name: "Ver demonstração de Exercício falso 5" }));
+    expect(screen.getByRole("dialog", { name: "Demonstração de Exercício falso 5" })).toBeInTheDocument();
   });
 
   it("hides the trainer-level controls", () => {
