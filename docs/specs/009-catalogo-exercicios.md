@@ -193,6 +193,12 @@ O banco guarda apenas a `url` em `exercise_media`; trocar a hospedagem depois é
 
 Somente registro informativo de correções já feitas. Não é backlog.
 
+### 2026-11-28 — editar treino com exercício que perdeu a mídia
+
+- **Sintoma:** depois de desligar as mídias do R2, um treino que ainda tinha um desses exercícios não podia ser editado nem ter as séries trocadas ("Séries em todos os exercícios", spec 016)
+- **Causa:** `save_workout_exercises` exigia mídia ativa em **todos** os exercícios enviados, inclusive nos que já estavam no plano
+- **Correção:** migration `20261205000000_keep_exercises_without_media.sql` — mídia ativa só é exigida para exercícios novos; testada em Postgres local e aplicada no Supabase; conferida no navegador (séries trocadas e 4 substitutos com vídeo num plano de teste, apagado depois)
+
 ### 2026-11-28 — vídeos do Free Exercise DB fora do ar
 
 - **Sintoma:** alguns exercícios mostravam vídeo e outros não (no plano ativo: Cadeira abdutora, Supino deitado na máquina, Mesa flexora, Elevação lateral na máquina, Abdominal sentado na máquina)
