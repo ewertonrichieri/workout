@@ -243,7 +243,8 @@
     "repsColumn": "Reps na maior carga",
     "setsColumn": "Séries",
     "noLoad": "Sem carga",
-    "backToWorkout": "Voltar para o treino"
+    "backToWorkout": "Voltar para o treino",
+    "setCountNone": "Treino concluído"
   },
   "assessment": {
     "startLink": "Fazer anamnese",
@@ -689,6 +690,55 @@
         "row_trunk_rise": "tronco subindo",
         "row_trunk_upright": "tronco alto"
       }
+    }
+  },
+  "simple": {
+    "mode": {
+      "title": "Modo avançado",
+      "description": "Mostra o check-in, as repetições e a carga de cada série, o esforço, a análise de postura, a evolução e o editor do treino.",
+      "isOn": "O Modo avançado está ligado.",
+      "isOff": "O Modo avançado está desligado. O app mostra só o essencial.",
+      "turnOn": "Ligar Modo avançado",
+      "turnOff": "Desligar Modo avançado"
+    },
+    "assessment": {
+      "intro": "Responda estas perguntas e a IA monta o seu treino.",
+      "goalLegend": "Qual é o seu objetivo?",
+      "placeLegend": "Onde você vai treinar?",
+      "currentEquipment": "Minha lista atual de equipamentos",
+      "daysLegend": "Quantos dias por semana?",
+      "minutesLegend": "Quanto tempo por treino?",
+      "minutesOption": "{count} min",
+      "limitationsLabel": "Tem alguma dor ou lesão? (opcional)",
+      "limitationsHint": "Ex.: dor no joelho direito. A IA evita exercícios que pioram isso.",
+      "placeError": "Escolha onde você vai treinar.",
+      "submit": "Montar meu treino",
+      "saving": "Salvando suas respostas...",
+      "retry": "Tentar de novo"
+    },
+    "home": {
+      "startTitle": "Vamos montar seu treino",
+      "startDescription": "Responda algumas perguntas rápidas e a IA monta o treino para você.",
+      "startLink": "Começar",
+      "buildTitle": "Suas respostas estão salvas",
+      "buildDescription": "Toque no botão e a IA monta o seu treino.",
+      "readyTitle": "Seu treino está pronto",
+      "readyDescription": "Veja os exercícios de hoje e comece.",
+      "trainNow": "Treinar agora",
+      "changeAnswers": "Mudar minhas respostas"
+    },
+    "workout": {
+      "intro": "Faça os exercícios na ordem. Quando acabar todos, toque em Finalizar treino.",
+      "setsLegend": "Séries em todos os exercícios",
+      "setsHint": "Vale para todos os exercícios deste treino.",
+      "setsSaving": "Salvando as séries...",
+      "setsSaved": "Séries atualizadas.",
+      "setsFailed": "Não foi possível mudar as séries. Tente de novo.",
+      "changeWorkout": "Trocar treino",
+      "finish": "Finalizar treino",
+      "finishing": "Salvando...",
+      "finished": "Treino salvo. Bom trabalho!",
+      "finishFailed": "Não foi possível salvar o treino. Tente de novo."
     }
   }
 }

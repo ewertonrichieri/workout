@@ -18,3 +18,7 @@ export const MAX_EQUIPMENT_SLUG_LENGTH = 100;
 /** Starting values of the form for a user without a previous assessment. */
 export const DEFAULT_DAYS_PER_WEEK = 3;
 export const DEFAULT_SESSION_MINUTES = 60;
+
+/** Simple mode (spec 016, D2): level and split are not asked; these apply without a previous assessment. */
+export const SIMPLE_DEFAULT_EXPERIENCE_LEVEL = "beginner";
+export const SIMPLE_SESSION_MINUTES = [30, 45, 60, 90] as const;

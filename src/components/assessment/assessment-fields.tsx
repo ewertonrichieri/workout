@@ -37,22 +37,30 @@ interface ChoiceFieldsetProps extends FieldTextProps {
   isChecked: (value: string) => boolean;
   /** Makes the group controlled (e.g. equipment replaced by a preset); otherwise isChecked is only the default. */
   onToggle?: (value: string, isChecked: boolean) => void;
+  /** "grid" places short options (numbers) side by side, four per row. */
+  layout?: "list" | "grid";
+}
+
+function ChoiceOptions({ name, type, options, isChecked, onToggle }: Pick<ChoiceFieldsetProps, "name" | "type" | "options" | "isChecked" | "onToggle">) {
+  return options.map((option) => (
+    <label key={option.value} className={OPTION_CLASS}>
+      {onToggle
+        ? <input type={type} name={name} value={option.value} checked={isChecked(option.value)} onChange={(event) => onToggle(option.value, event.currentTarget.checked)} className={CONTROL_CLASS} />
+        : <input type={type} name={name} value={option.value} defaultChecked={isChecked(option.value)} className={CONTROL_CLASS} />}
+      <span>{option.label}</span>
+    </label>
+  ));
 }
 
 /** Radio or checkbox group with legend, hint and error, each option a 44px target. */
-export function ChoiceFieldset({ id, legend, name, type, options, isChecked, onToggle, hint, error }: ChoiceFieldsetProps) {
+export function ChoiceFieldset({ id, legend, hint, error, layout = "list", ...optionProps }: ChoiceFieldsetProps) {
   return (
     <fieldset className="flex flex-col gap-2" aria-invalid={error ? true : undefined} aria-describedby={describedBy(id, hint, error)}>
       <legend className="mb-1 font-semibold">{legend}</legend>
       <FieldText id={id} hint={hint} error={error} />
-      {options.map((option) => (
-        <label key={option.value} className={OPTION_CLASS}>
-          {onToggle
-            ? <input type={type} name={name} value={option.value} checked={isChecked(option.value)} onChange={(event) => onToggle(option.value, event.currentTarget.checked)} className={CONTROL_CLASS} />
-            : <input type={type} name={name} value={option.value} defaultChecked={isChecked(option.value)} className={CONTROL_CLASS} />}
-          <span>{option.label}</span>
-        </label>
-      ))}
+      {layout === "grid"
+        ? <div className="grid grid-cols-4 gap-2"><ChoiceOptions {...optionProps} /></div>
+        : <ChoiceOptions {...optionProps} />}
     </fieldset>
   );
 }

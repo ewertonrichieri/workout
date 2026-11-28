@@ -4,9 +4,15 @@ import { translate } from "@/lib/i18n/translate";
 import type { SessionHistoryItem, SessionHistoryPage } from "@/lib/training/history-service";
 import { buildScheduleHref, formatCalendarDate } from "./history-labels";
 
+/** A session without sets comes from the simple mode: only "workout done" (spec 016, D5). */
+function describeSetCount(setCount: number): string {
+  if (setCount === 0) return translate("history.setCountNone");
+  return translate(setCount === 1 ? "history.setCountOne" : "history.setCountOther", { count: setCount });
+}
+
 function SessionHistoryRow({ session }: { session: SessionHistoryItem }) {
   const label = session.workoutLabel === null ? translate("history.removedWorkout") : translate("history.workoutLabel", { label: session.workoutLabel });
-  const sets = translate(session.setCount === 1 ? "history.setCountOne" : "history.setCountOther", { count: session.setCount });
+  const sets = describeSetCount(session.setCount);
   return (
     <li className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4">
       <span className="flex flex-col gap-1">

@@ -51,7 +51,7 @@ function describeAdjustment(adjustment: LoadAdjustment): string {
 
 
 /** Today-only change: AI adjustment (3B.2) or swap on the spot (3B.4). */
-function describeDailyChange(change: DailyChange): string {
+export function describeDailyChange(change: DailyChange): string {
   if (change.changeType === "substituted" && change.originalName) return translate("training.substitution.cardNotice", { original: change.originalName });
   const reason = change.reason ?? "";
   if (change.changeType === "replaced" && change.originalName) return translate("readiness.adjustment.cardReplaced", { original: change.originalName, reason });
