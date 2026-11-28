@@ -24,7 +24,16 @@ const secondGif: CatalogMedia = { ...firstGif, path: "gifs/b.gif" };
 describe("resolveExerciseMedia", () => {
   it("builds pinned CDN URLs for repository media with source license and priority", () => {
     expect(resolveExerciseMedia([repositoryVideo], hosting)).toEqual([
-      { mediaType: "video", url: "https://cdn.example.test/gh/owner/videos@abc123/media/video/a.mp4", thumbnailUrl: null, source: "workout-free-videos", license: "CC0-1.0", priority: 10 },
+      { mediaType: "video", url: "https://cdn.example.test/gh/owner/videos@abc123/media/video/a.mp4", thumbnailUrl: null, source: "workout-free-videos", license: "CC0-1.0", priority: 10, isEnabled: true },
+    ]);
+  });
+
+  it("turns off every media of a source whose host stopped serving it", () => {
+    const deadHost: MediaHosting = { ...hosting, sources: { ...hosting.sources, "free-exercise-db-with-videos": { license: "unverified", priority: 20, isEnabled: false } } };
+    const resolved = resolveExerciseMedia([maleVideo, firstGif], deadHost);
+    expect(resolved.map((media) => [media.source, media.isEnabled])).toEqual([
+      ["free-exercise-db-with-videos", false],
+      ["exercise-library", true],
     ]);
   });
 

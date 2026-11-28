@@ -38,6 +38,7 @@ function buildInput(overrides: Partial<CatalogSeedInput> = {}): CatalogSeedInput
 describe("toSqlLiteral", () => {
   it("quotes text and escapes single quotes", () => {
     expect(toSqlLiteral("Runner's")).toBe("'Runner''s'");
+    expect(toSqlLiteral(false)).toBe("false");
   });
 
   it("writes numbers and null as SQL values", () => {
@@ -72,10 +73,11 @@ describe("buildCatalogSeedSql", () => {
     expect(sql).toContain("('fake-runner-s-press', 'workout-free-videos', 'w1')");
   });
 
-  it("stores resolved media with source, license and priority", () => {
+  it("stores resolved media with source, license, priority and whether it is enabled", () => {
     expect(sql).toContain(
-      "('fake-runner-s-press', 'video', 'https://cdn.example.test/gh/owner/videos@abc123/media/a.mp4', null, 'workout-free-videos', 'CC0-1.0', 10)",
+      "('fake-runner-s-press', 'video', 'https://cdn.example.test/gh/owner/videos@abc123/media/a.mp4', null, 'workout-free-videos', 'CC0-1.0', 10, true)",
     );
+    expect(sql).toContain("insert into public.exercise_media (exercise_id, media_type, url, thumbnail_url, source, license, priority, is_enabled)");
   });
 
   it("skips relation inserts that have no rows", () => {

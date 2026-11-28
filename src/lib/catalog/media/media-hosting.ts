@@ -9,6 +9,8 @@ const sourceHostingSchema = z.object({
   repository: z
     .object({ name: z.string().regex(/^[\w.-]+\/[\w.-]+$/), commit: z.string().regex(/^[0-9a-f]{6,40}$/) })
     .optional(),
+  /** false when the host stopped serving the files (e.g. the bucket went private); missing = enabled. */
+  isEnabled: z.boolean().optional(),
 });
 
 /** Curated media hosting and licensing per source (seed-data/catalog/media-hosting.json). */

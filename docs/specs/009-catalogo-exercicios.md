@@ -182,7 +182,7 @@ O banco guarda apenas a `url` em `exercise_media`; trocar a hospedagem depois é
 
 | ID | Descrição | Onde | Prioridade |
 |---|---|---|---|
-| CAT-001 | Copiar vídeos do Free Exercise DB para um Cloudflare R2 próprio (hoje dependemos do R2 do autor) e reapontar as URLs — fase futura (etapa 6.5) | `exercise_media.url` | Média (antes da abertura) |
+| CAT-001 | Vídeos do Free Exercise DB: o R2 do autor ficou privado em 2026-11 e as mídias foram desligadas; só voltam se o autor reabrir o acesso ou publicar outro endereço (aí reativar `isEnabled` e reapontar) | `media-hosting.json`, `exercise_media` | Baixa |
 | CAT-003 | Licença dos GIFs da Exercise Library: README diz MIT, mas não há LICENSE e a origem é o ExerciseDB (comercial). Confirmar ou desligar a fonte antes da abertura (6.1) | `exercise_media.license` | Alta (antes da abertura) |
 | CAT-005 | Traduzir os nomes dos 951 exercícios só com GIF (Exercise Library), listados em `seed-data/catalog/review/untranslated-names.json`; até lá a tela usa o nome em inglês | `seed-data/catalog/translations/exercise-names.pt-BR.json` | Média |
 | CAT-006 | Traduzir as instruções para pt-BR (`instructions_pt`); hoje só existem em inglês (`instructionStepsEn` no `catalog.json`) | `seed-data/catalog/` | Média (antes da tela de treino, Fase 2) |
@@ -192,6 +192,12 @@ O banco guarda apenas a `url` em `exercise_media`; trocar a hospedagem depois é
 ## Bugs (histórico)
 
 Somente registro informativo de correções já feitas. Não é backlog.
+
+### 2026-11-28 — vídeos do Free Exercise DB fora do ar
+
+- **Sintoma:** alguns exercícios mostravam vídeo e outros não (no plano ativo: Cadeira abdutora, Supino deitado na máquina, Mesa flexora, Elevação lateral na máquina, Abdominal sentado na máquina)
+- **Causa:** o R2 do autor (`pub-585d…r2.dev`) deixou de ser público (HTTP 401 "This bucket cannot be viewed") nos 313 vídeos e pôsteres; o repositório do autor ainda aponta para o mesmo R2, sem endereço novo. As 1.169 mídias do jsDelivr respondem (conferidas uma a uma)
+- **Correção:** `isEnabled: false` na fonte em `media-hosting.json`, levado ao seed (`is_enabled`); no Supabase as 313 mídias ficaram desligadas. 158 exercícios que só tinham esse vídeo saem da busca, da geração, da troca e do editor (1.140 com mídia); quem já está num plano mostra "Mídia indisponível" até ser trocado. Mídias do plano ativo carregadas no Chromium: 4/4 ok
 
 ### 2026-11-28 — vídeos e GIFs não apareciam
 

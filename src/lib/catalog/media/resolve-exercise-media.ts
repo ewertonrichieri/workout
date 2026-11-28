@@ -10,6 +10,8 @@ export interface ResolvedMedia {
   source: CatalogMedia["source"];
   license: string;
   priority: number;
+  /** Disabled media stay in the catalog but are never shown nor counted as "has media". */
+  isEnabled: boolean;
 }
 
 export class MissingMediaHostingError extends Error {
@@ -50,6 +52,7 @@ export function resolveExerciseMedia(media: readonly CatalogMedia[], hosting: Me
         source: item.source,
         license: sourceHosting.license,
         priority: sourceHosting.priority + offset,
+        isEnabled: sourceHosting.isEnabled ?? true,
       };
     })
     .sort((left, right) => left.priority - right.priority);

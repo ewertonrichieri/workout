@@ -3,7 +3,7 @@ import { resolveExerciseMedia } from "../media/resolve-exercise-media";
 import type { MediaHosting } from "../media/media-hosting";
 import type { VocabularyEntry } from "../normalization/vocabulary";
 
-type SqlValue = string | number | null;
+type SqlValue = string | number | boolean | null;
 type SqlRow = readonly SqlValue[];
 
 export interface CatalogSeedInput {
@@ -23,7 +23,7 @@ const RELATION_TABLES = ["exercise_muscles", "exercise_equipment", "exercise_med
 
 export function toSqlLiteral(value: SqlValue): string {
   if (value === null) return "null";
-  if (typeof value === "number") return String(value);
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
   return `'${value.replaceAll("'", "''")}'`;
 }
 
@@ -69,7 +69,7 @@ function buildMuscleRows(exercises: readonly CatalogExercise[]): SqlRow[] {
 function buildMediaRows(exercises: readonly CatalogExercise[], hosting: MediaHosting): SqlRow[] {
   return exercises.flatMap((exercise) =>
     resolveExerciseMedia(exercise.media, hosting).map((media) => [
-      exercise.slug, media.mediaType, media.url, media.thumbnailUrl, media.source, media.license, media.priority,
+      exercise.slug, media.mediaType, media.url, media.thumbnailUrl, media.source, media.license, media.priority, media.isEnabled,
     ]),
   );
 }
@@ -88,9 +88,9 @@ function buildRelationInserts({ exercises, mediaHosting }: CatalogSeedInput): Re
       rows: exercises.flatMap((exercise) => exercise.equipment.map((equipment) => [exercise.slug, equipment])),
     },
     {
-      table: "exercise_media", valueColumns: ["exercise_slug", "media_type", "url", "thumbnail_url", "source", "license", "priority"],
-      insertColumns: "exercise_id, media_type, url, thumbnail_url, source, license, priority",
-      selectColumns: "e.id, v.media_type, v.url, v.thumbnail_url, v.source, v.license, v.priority",
+      table: "exercise_media", valueColumns: ["exercise_slug", "media_type", "url", "thumbnail_url", "source", "license", "priority", "is_enabled"],
+      insertColumns: "exercise_id, media_type, url, thumbnail_url, source, license, priority, is_enabled",
+      selectColumns: "e.id, v.media_type, v.url, v.thumbnail_url, v.source, v.license, v.priority, v.is_enabled",
       rows: buildMediaRows(exercises, mediaHosting),
     },
     {
