@@ -207,10 +207,12 @@
       "cardNotice": "No lugar de {original} hoje"
     },
     "moreOptions": "Mais opções",
-    "moreOptionsLabel": "Mais opções de {name}"
+    "moreOptionsLabel": "Mais opções de {name}",
+    "openDemo": "Ver demonstração de {name}"
   },
   "common": {
-    "retryButton": "Tentar novamente"
+    "retryButton": "Tentar novamente",
+    "close": "Fechar"
   },
   "pagination": {
     "previous": "Anterior",

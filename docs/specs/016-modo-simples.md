@@ -78,4 +78,13 @@ esforço ou check-in. Tudo o que existe hoje continua disponível no **Modo avan
 
 Nenhuma. (SIM-001 — aplicar a migration no Supabase — fechada em 2026-11-28.)
 
+## Atualizações
+
+### 2026-11-28 — vídeo no quadrado do exercício
+
+- **Pedido:** não precisar tocar em "Ver demonstração"; o quadrado pequeno do card já mostra o primeiro quadro do vídeo e, ao tocar, abre um modal que reproduz o vídeo
+- **Mudança:** no card do modo simples, a capa vira um botão ("Ver demonstração de {exercício}") com ícone de play: vídeo → primeiro quadro (`preload="metadata"`, sem tocar), GIF → o próprio GIF, sem mídia → ícone e não é botão. O toque abre um `<dialog>` nativo com o player (vídeo começa sozinho, sem som) e "Fechar" (Esc/voltar também fecham); o player só é montado com o modal aberto. "Ver demonstração" sai do card simples. Modo avançado sem mudança
+- **Arquivos:** `src/components/exercises/exercise-media-preview.tsx`, `src/components/exercises/exercise-media-player.tsx` (`autoPlay` opcional), `src/components/simple-workout/simple-exercise-card.tsx`
+- **Pendências:** nenhuma
+
 ## Fim da spec
