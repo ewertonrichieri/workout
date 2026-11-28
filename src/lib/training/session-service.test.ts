@@ -69,8 +69,10 @@ describe("session service: finishWorkout", () => {
     await expect(service.finishWorkout("user-1", { workoutId: "x" })).rejects.toBeInstanceOf(InvalidInputError);
   });
 
-  it("requires at least one set", async () => {
-    await expect(setup().service.finishWorkout("user-1", buildInput([]))).rejects.toBeInstanceOf(UnprocessableError);
+  it("saves a session without sets: the simple mode only says the workout was done (spec 016, D5)", async () => {
+    const { service, sessionRepository } = setup();
+    await expect(service.finishWorkout("user-1", buildInput([]))).resolves.toEqual({ sessionId: "session-1" });
+    expect(sessionRepository.finishSession).toHaveBeenCalledWith(expect.objectContaining({ sets: [] }));
   });
 
   it("rejects a workout outside the user's active plan", async () => {

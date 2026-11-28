@@ -41,7 +41,14 @@ function useGeneratePlan() {
 }
 
 /** "Gerar plano com IA": asks before replacing an active plan (the old one is archived). */
-export function GeneratePlanButton({ hasActivePlan, labelKey = "planGeneration.generateButton" }: { hasActivePlan: boolean; labelKey?: TranslationKey }) {
+interface GeneratePlanButtonProps {
+  hasActivePlan: boolean;
+  labelKey?: TranslationKey;
+  /** "secondary" when another action is the main one on the screen (e.g. "Trocar treino", spec 016). */
+  variant?: "primary" | "secondary";
+}
+
+export function GeneratePlanButton({ hasActivePlan, labelKey = "planGeneration.generateButton", variant = "primary" }: GeneratePlanButtonProps) {
   const { step, setStep, generate } = useGeneratePlan();
   if (step.name === "confirming") {
     return <ConfirmReplace onConfirm={() => void generate(true)} onCancel={() => setStep({ name: "idle" })} />;
@@ -52,7 +59,7 @@ export function GeneratePlanButton({ hasActivePlan, labelKey = "planGeneration.g
     <div className="flex flex-col gap-2">
       {isGenerating && <p role="status" className="text-muted">{translate("planGeneration.generatingHint")}</p>}
       {step.name === "error" && <p role="alert" className="font-medium text-accent-strong">{step.message}</p>}
-      <button type="button" onClick={start} disabled={isGenerating} aria-busy={isGenerating} className={PRIMARY_CLASS}>
+      <button type="button" onClick={start} disabled={isGenerating} aria-busy={isGenerating} className={variant === "primary" ? PRIMARY_CLASS : SECONDARY_CLASS}>
         {translate(isGenerating ? "planGeneration.generating" : labelKey)}
       </button>
     </div>

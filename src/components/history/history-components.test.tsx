@@ -33,6 +33,12 @@ describe("SessionHistoryList", () => {
     expect(screen.getByRole("link", { name: "Próxima" })).toHaveAttribute("href", "/schedule?page=2");
   });
 
+  it("says the workout was done when the simple mode saved no sets (spec 016)", () => {
+    render(<SessionHistoryList history={{ ...HISTORY, items: [{ id: "s3", date: "2026-11-28", workoutLabel: "B", setCount: 0 }], total: 1, totalPages: 1 }} />);
+    expect(screen.getByText("Treino concluído")).toBeInTheDocument();
+    expect(screen.queryByText("0 séries registradas")).not.toBeInTheDocument();
+  });
+
   it("shows the empty state without sessions", () => {
     render(<SessionHistoryList history={{ ...HISTORY, items: [], total: 0, totalPages: 0 }} />);
     expect(screen.getByRole("heading", { name: "Nenhum treino registrado" })).toBeInTheDocument();

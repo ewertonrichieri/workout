@@ -20,9 +20,11 @@ function matchesPrescription(workout: Workout, set: FinishedSet): boolean {
   return prescribed !== undefined && set.setNumber <= prescribed.sets;
 }
 
-/** Every set must belong to the workout, within the prescribed sets, and appear only once. */
+/**
+ * Every set must belong to the workout, within the prescribed sets, and appear only once.
+ * No sets at all is valid: the simple mode records only that the workout was done (spec 016, D5).
+ */
 function assertSetsMatchWorkout(workout: Workout, sets: readonly FinishedSet[]): void {
-  if (sets.length === 0) throw new UnprocessableError(translate("training.finish.noSets"));
   const keys = new Set(sets.map((set) => `${set.workoutExerciseId}:${set.setNumber}`));
   const isValid = keys.size === sets.length && sets.every((set) => matchesPrescription(workout, set));
   if (!isValid) throw new UnprocessableError(translate("training.finish.setsMismatch"));
