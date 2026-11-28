@@ -116,7 +116,7 @@ Resultado sobre os dados reais (2026-11-23):
 - Licenças: `CC0-1.0` (Workout Free Videos), `unverified` (Free Exercise DB e Exercise Library — ver 6.1, CAT-003)
 - Ordem final por prioridade: vídeo CC0 (10) → vídeo Free Exercise DB (20) → GIFs (30+)
 - Teste sobre os dados reais garante ao menos uma URL `https` por exercício
-- ⚠️ As URLs do jsDelivr só funcionam depois dos forks (CAT-002)
+- URLs do jsDelivr apontam para os repositórios **originais** (`namnq/workout-free-videos`, `mohamedatef90/exercise-library`) no commit fixo; o fork (CAT-002) continua opcional, só como cópia de segurança
 
 ## Seed do catálogo (1.5)
 
@@ -187,11 +187,17 @@ O banco guarda apenas a `url` em `exercise_media`; trocar a hospedagem depois é
 | CAT-005 | Traduzir os nomes dos 951 exercícios só com GIF (Exercise Library), listados em `seed-data/catalog/review/untranslated-names.json`; até lá a tela usa o nome em inglês | `seed-data/catalog/translations/exercise-names.pt-BR.json` | Média |
 | CAT-006 | Traduzir as instruções para pt-BR (`instructions_pt`); hoje só existem em inglês (`instructionStepsEn` no `catalog.json`) | `seed-data/catalog/` | Média (antes da tela de treino, Fase 2) |
 | CAT-007 | Revisar os 65 candidatos a duplicata em `seed-data/catalog/review/duplicate-candidates.json` (hoje mantidos separados) | `seed-data/catalog/curation/duplicate-decisions.json` | Baixa |
-| CAT-002 | Fork de Workout Free Videos e Exercise Library na conta do usuário (seguro contra remoção da mídia) | GitHub | Alta (antes da 1.2) |
+| CAT-002 | Fork de Workout Free Videos e Exercise Library na conta do usuário (cópia de segurança contra remoção da mídia; o app já funciona com os originais) | GitHub | Baixa |
 
 ## Bugs (histórico)
 
 Somente registro informativo de correções já feitas. Não é backlog.
+
+### 2026-11-28 — vídeos e GIFs não apareciam
+
+- **Sintoma:** os exercícios não mostravam vídeo/GIF (57 vídeos e 1.112 GIFs)
+- **Causa:** as URLs apontavam para forks em `ewertonrichieri/…` que nunca foram criados (CAT-002), então o jsDelivr respondia 404
+- **Correção:** `media-hosting.json` aponta para os repositórios originais no mesmo commit fixo (arquivos conferidos com git: 57 vídeos e 1.112 GIFs); `supabase/seed.sql` gerado de novo e URLs trocadas no Supabase (`exercise_media`, 0 URLs antigas)
 
 ### 2026-11-25 — Miniatura quebrada quando o GIF não carrega
 
