@@ -1,4 +1,6 @@
-# Workout — Personal Trainer com IA
+# Marombu — Personal Trainer com IA
+
+Marca e logo: `docs/specs/017-marca-marombu.md` (o repositório e os identificadores técnicos continuam `workout`).
 
 Web app em que uma IA monta e acompanha treinos de musculação. Produto e regras em `docs/specs/001-prd.md`; fases em `docs/reference/001-checklist-implementacao.md`; status em `docs/status.md`.
 
@@ -16,6 +18,7 @@ Web app em que uma IA monta e acompanha treinos de musculação. Produto e regra
 | `npm run lint` | ESLint |
 | `npm test` | Roda a suíte de testes uma vez (Vitest) |
 | `npm run test:watch` | Testes em modo watch |
+| `npm run icons:favicon` | Gera `src/app/favicon.ico` a partir do desenho do logo (rodar se o logo mudar; spec 017) |
 
 ## Banco de dados (Supabase)
 

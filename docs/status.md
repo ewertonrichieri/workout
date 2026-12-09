@@ -1,6 +1,6 @@
-# Status Geral — Workout (Personal Trainer com IA)
+# Status Geral — Marombu (Personal Trainer com IA)
 
-**Data da última atualização:** 2026-11-28
+**Data da última atualização:** 2026-12-09
 
 ---
 
@@ -17,6 +17,7 @@ Lista priorizada (spec, bug, técnico, melhoria). Uma linha por item com ID e li
 
 ## Concluído recentemente
 
+- **Rebrand Marombu** — nome "Marombu" no manifest, título e app instalado; logo "halter-m" no ícone (16/32 com variante compacta sem a barra, 180, 192, 512, mascarável na zona segura) e no `favicon.ico`; `BrandMark` (símbolo + "marombu") no login e no Início, com tokens do tema; `theme_color` `#12120e`; identificadores técnicos `workout` mantidos (na branch `feat/marombu-rebrand-001`, aguardando "pode subir") → `specs/017-marca-marombu.md`
 - **Vídeos do Free Exercise DB fora do ar** — o R2 do autor ficou privado (313 vídeos); mídias desligadas no seed e no Supabase, 158 exercícios sem outra mídia saem das opções (1.140 com mídia); no plano ativo, 4 exercícios trocados por equivalentes com vídeo e a Cadeira abdutora retirada (a pedido do usuário); editar/trocar séries de treino com exercício sem mídia corrigido (migration aplicada) → `specs/009-catalogo-exercicios.md`
 - **Vídeos e GIFs dos exercícios** — as URLs apontavam para forks nunca criados (404); agora usam os repositórios originais no mesmo commit fixo; seed e Supabase atualizados (bug registrado na spec) → `specs/009-catalogo-exercicios.md`
 - **Modo simples (um botão para treinar)** — padrão do app: anamnese com 3 perguntas + dor/lesão opcional e "Montar meu treino" (salva e já gera o plano); Início com um botão ("Treinar agora"); treino só com foto, nome, prescrição em uma linha, demonstração e "Trocar exercício"; "Séries em todos os exercícios" numa escolha só; "Trocar treino" com a IA; um único "Finalizar treino" que grava "treino feito" sem séries (Agenda: "Treino concluído"). Check-in, carga, esforço, postura, evolução e editor ficam no **Modo avançado** (Perfil, desligado). Migration testada em Postgres local e aplicada no Supabase (testada lá num bloco desfeito) → `specs/016-modo-simples.md`
@@ -96,6 +97,10 @@ Espelho dos IDs na spec; detalhes e prioridade lá (ver `.agents/rules/pending-i
 - **CAT-005** — traduzir nomes dos 951 exercícios só com GIF → `specs/009-catalogo-exercicios.md`
 - **CAT-006** — traduzir instruções para pt-BR → `specs/009-catalogo-exercicios.md`
 - **CAT-007** — revisar 65 candidatos a duplicata → `specs/009-catalogo-exercicios.md`
+- **BRD-001** — comprar o domínio `marombu.com` (usuário) → `specs/017-marca-marombu.md`
+- **BRD-002** — chaves do aparelho com prefixo `workout` mantidas (renomear só com migração) → `specs/017-marca-marombu.md`
+- **BRD-003** — renomear repositório, `package.json`, Vercel/Supabase e ambiente de nuvem, se o usuário quiser → `specs/017-marca-marombu.md`
+- **BRD-004** — nome do app na tela de consentimento do Google e nos e-mails do Supabase Auth (usuário) → `specs/017-marca-marombu.md`
 - **CAT-002** — forks de Workout Free Videos e Exercise Library (opcional: cópia de segurança; o app já usa os originais) → `specs/009-catalogo-exercicios.md`
 
 ---
