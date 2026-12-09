@@ -288,4 +288,10 @@ Catálogo real do Supabase (`list_plan_candidates` com barra, banco, peso corpor
 - **Mudança:** ver `specs/015-treino-simplificado.md` (regras de negócio, API e banco sem mudança).
 - **Pendências:** nenhuma
 
+### 2026-12-09 — Nome, ícone e cores do PWA (rebrand Marombu)
+
+- **Pedido:** rebrand do produto para "Marombu" com logo novo.
+- **Mudança:** nome do manifest e do app instalado passa a "Marombu"; ícones redesenhados (16/32 novos, 180, 192, 512, mascarável) e `theme_color` de `#6b690c` para `#12120e`. As regras da 3.8 acima valem com esses valores; detalhes e decisões em `specs/017-marca-marombu.md`.
+- **Pendências:** BRD-001 a BRD-004 (spec 017)
+
 ## Fim da spec

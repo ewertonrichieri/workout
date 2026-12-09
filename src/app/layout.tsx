@@ -1,5 +1,6 @@
 ﻿import type { Metadata, Viewport } from "next";
 import { APP_THEME_COLOR } from "@/lib/constants/app";
+import { translate } from "@/lib/i18n/translate";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -14,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Workout",
-  description: "Personal trainer com IA",
-  appleWebApp: { capable: true, title: "Workout", statusBarStyle: "black-translucent" },
+  title: translate("app.name"),
+  description: translate("app.description"),
+  appleWebApp: { capable: true, title: translate("app.name"), statusBarStyle: "black-translucent" },
 };
 
 /** Browser UI color of the installed app (step 3.8). */

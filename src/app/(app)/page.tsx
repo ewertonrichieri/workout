@@ -18,7 +18,7 @@ async function HomeContent() {
 export default function HomePage() {
   return (
     <>
-      <PageHeader title={translate("pages.home.title")} />
+      <PageHeader title={translate("pages.home.title")} showBrand />
       <main className="mx-auto flex w-full max-w-lg flex-col gap-6 px-4 py-6">
         <Suspense fallback={<ListSkeleton label={translate("planGeneration.loading")} rows={2} />}>
           <HomeContent />

@@ -14,7 +14,8 @@
         "catalog:parse": "tsx scripts/parse-catalog-sources.ts",
         "catalog:build": "tsx scripts/build-catalog.ts",
         "catalog:seed": "tsx scripts/generate-catalog-seed.ts",
-        "pose:assets": "tsx scripts/copy-pose-assets.ts"
+        "pose:assets": "tsx scripts/copy-pose-assets.ts",
+        "icons:favicon": "tsx scripts/generate-favicon.tsx"
     },
     "dependencies": {
         "@anthropic-ai/sdk": "^1.13.0",

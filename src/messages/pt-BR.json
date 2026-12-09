@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Workout",
+    "name": "Marombu",
+    "wordmark": "marombu",
     "description": "Personal trainer com IA: plano de treino, registro de cargas e evolução."
   },
   "navigation": {
