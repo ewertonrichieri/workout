@@ -1,6 +1,6 @@
 # Status Geral — Marombu (Personal Trainer com IA)
 
-**Data da última atualização:** 2026-12-09
+**Data da última atualização:** 2026-12-27
 
 ---
 
@@ -17,6 +17,7 @@ Lista priorizada (spec, bug, técnico, melhoria). Uma linha por item com ID e li
 
 ## Concluído recentemente
 
+- **Abertura animada** — no app instalado no celular, o halter do logo se abre e o nome vira a pegada (2,6 s); imagens de abertura do iPhone → `specs/018-abertura-animada.md`
 - **Rebrand Marombu** — nome "Marombu" no manifest, título e app instalado; logo "halter-m" no ícone (16/32 com variante compacta sem a barra, 180, 192, 512, mascarável na zona segura) e no `favicon.ico`; `BrandMark` (símbolo + "marombu") no login e no Início, com tokens do tema; `theme_color` `#12120e`; identificadores técnicos `workout` mantidos (na branch `feat/marombu-rebrand-001`, aguardando "pode subir") → `specs/017-marca-marombu.md`
 - **Vídeos do Free Exercise DB fora do ar** — o R2 do autor ficou privado (313 vídeos); mídias desligadas no seed e no Supabase, 158 exercícios sem outra mídia saem das opções (1.140 com mídia); no plano ativo, 4 exercícios trocados por equivalentes com vídeo e a Cadeira abdutora retirada (a pedido do usuário); editar/trocar séries de treino com exercício sem mídia corrigido (migration aplicada) → `specs/009-catalogo-exercicios.md`
 - **Vídeos e GIFs dos exercícios** — as URLs apontavam para forks nunca criados (404); agora usam os repositórios originais no mesmo commit fixo; seed e Supabase atualizados (bug registrado na spec) → `specs/009-catalogo-exercicios.md`
@@ -101,6 +102,8 @@ Espelho dos IDs na spec; detalhes e prioridade lá (ver `.agents/rules/pending-i
 - **BRD-002** — chaves do aparelho com prefixo `workout` mantidas (renomear só com migração) → `specs/017-marca-marombu.md`
 - **BRD-003** — renomear repositório, `package.json`, Vercel/Supabase e ambiente de nuvem, se o usuário quiser → `specs/017-marca-marombu.md`
 - **BRD-004** — nome do app na tela de consentimento do Google e nos e-mails do Supabase Auth (usuário) → `specs/017-marca-marombu.md`
+- **SPLASH-001** — conferir a abertura animada num Android e num iPhone reais (usuário) → `specs/018-abertura-animada.md`
+- **SPLASH-002** — conferir a região do banco e, se for São Paulo, mudar o servidor para lá → `specs/018-abertura-animada.md`
 - **CAT-002** — forks de Workout Free Videos e Exercise Library (opcional: cópia de segurança; o app já usa os originais) → `specs/009-catalogo-exercicios.md`
 
 ---

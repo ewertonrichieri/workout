@@ -37,3 +37,93 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+/* Opening animation of the installed app (spec 018). It starts as an exact copy of the phone's own opening screen
+   (same logo, size and place), holds while the phone fades that screen out, then the name becomes the grip. */
+.app-splash {
+  display: none;
+}
+html[data-splash] .app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  animation: splash-exit 0.3s ease-in 2.3s both;
+}
+.app-splash svg {
+  overflow: visible;
+  animation: splash-center 0.95s cubic-bezier(0.35, 0.05, 0.35, 1) 0.5s both;
+}
+.splash-logo {
+  animation: splash-shrink 0.55s cubic-bezier(0.3, 0, 0.1, 1) 0.3s both;
+}
+.splash-lift {
+  animation: splash-lift 0.6s 1.55s both;
+}
+.splash-right {
+  transform: translateX(var(--splash-growth));
+  animation: splash-open 0.95s cubic-bezier(0.35, 0.05, 0.35, 1) 0.5s both;
+}
+.splash-bar {
+  transform-origin: 50px 0;
+  animation: splash-bar 0.95s linear 0.5s both;
+}
+.splash-grip {
+  opacity: 0;
+  animation: splash-grip 0.25s linear 0.45s both;
+}
+.splash-letter {
+  animation: splash-letter 0.16s linear calc(0.82s + var(--letter-index) * 0.1s) both;
+}
+@keyframes splash-center {
+  from { transform: translate(var(--splash-shift-x), calc(var(--splash-shift-y) + var(--splash-offset, 0px))); }
+}
+@keyframes splash-shrink {
+  from { transform: var(--splash-logo-start); }
+}
+@keyframes splash-open {
+  from { transform: translateX(0); }
+}
+/* Length of the bar while the right plate moves away and the letters take its place (sampled every 5%). */
+@keyframes splash-bar {
+  0% { transform:scaleX(0.600); }
+  5% { transform:scaleX(0.829); }
+  10% { transform:scaleX(1.311); }
+  15% { transform:scaleX(2.086); }
+  20% { transform:scaleX(3.177); }
+  25% { transform:scaleX(4.567); }
+  30% { transform:scaleX(6.170); }
+  35% { transform:scaleX(7.490); }
+  40% { transform:scaleX(7.736); }
+  45% { transform:scaleX(7.921); }
+  50% { transform:scaleX(8.399); }
+  55% { transform:scaleX(8.657); }
+  60% { transform:scaleX(8.288); }
+  65% { transform:scaleX(7.756); }
+  70% { transform:scaleX(6.562); }
+  75% { transform:scaleX(5.213); }
+  80% { transform:scaleX(4.133); }
+  85% { transform:scaleX(3.026); }
+  90% { transform:scaleX(1.968); }
+  95% { transform:scaleX(0.881); }
+  100% { transform:scaleX(0.475); }
+}
+@keyframes splash-grip {
+  from { opacity: 1; }
+}
+@keyframes splash-letter {
+  from { opacity: 0; }
+}
+/* One repetition: up, down and a small bounce. */
+@keyframes splash-lift {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  45% { transform: translateY(-13px); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  80% { transform: none; animation-timing-function: ease-out; }
+  90% { transform: translateY(-2px); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+@keyframes splash-exit {
+  to { opacity: 0; visibility: hidden; }
+}
